@@ -64,7 +64,7 @@ export default function HelpWalkthrough() {
             Using the App
           </h3>
           <ul className="list-disc pl-5 space-y-3 text-sm">
-            <li><strong>Geographic Filtering:</strong> In Settings, you can enter a "Target City". Any reels scraped outside this location will be automatically discarded before reaching your Google Sheet to save your free-tier limits.</li>
+            <li><strong>Geographic Filtering:</strong> In Settings, you can enter multiple comma-separated locations (e.g., "Delhi, Punjab, Haryana"). Any reels scraped outside these regions will be automatically discarded to save your budget.</li>
             <li><strong>Scraping:</strong> Head to the Dashboard and click "Scrape Now". The app will securely ping Apify, filter the results, send them to Google Sheets, and display them.</li>
             <li><strong>Soft Delete:</strong> Clicking the trash icon removes the reel from your view and marks it as deleted with a red background in your Google Sheet, preserving historical data.</li>
           </ul>

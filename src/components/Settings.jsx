@@ -162,7 +162,7 @@ export default function Settings({ session }) {
         <div className="space-y-4">
           <h3 className="text-lg font-semibold text-orange-400">Filtering (Save Budget)</h3>
           <div>
-            <label className="block text-sm font-medium text-gray-400 mb-1">Target City / Region</label>
+            <label className="block text-sm font-medium text-gray-400 mb-1">Target Regions / Cities (Comma separated)</label>
             <input
               type="text"
               name="target_city"

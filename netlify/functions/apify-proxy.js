@@ -66,10 +66,13 @@ exports.handler = async (event, context) => {
 
     // 3. Geographic Filtering
     if (target_city) {
-      rawResults = rawResults.filter(reel => {
-        const loc = reel.location || reel.locationName || ''
-        return loc.toLowerCase().includes(target_city.toLowerCase())
-      })
+      const regions = target_city.split(',').map(r => r.trim().toLowerCase()).filter(Boolean)
+      if (regions.length > 0) {
+        rawResults = rawResults.filter(reel => {
+          const loc = (reel.location || reel.locationName || '').toLowerCase()
+          return regions.some(region => loc.includes(region))
+        })
+      }
     }
 
     // 4. Format Data for Supabase
