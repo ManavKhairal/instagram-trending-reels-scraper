@@ -35,7 +35,7 @@ export default function Dashboard({ session }) {
       .from('user_settings')
       .select('*')
       .eq('user_id', session.user.id)
-      .single()
+      .maybeSingle()
 
     if (!data || !data.apify_token || !data.google_apps_script_url) {
       setHasSettings(false)
