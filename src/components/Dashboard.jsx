@@ -62,6 +62,10 @@ export default function Dashboard({ session }) {
         throw new Error(data.error || 'Failed to start scraping task')
       }
 
+      if (data.count === 0) {
+        throw new Error('Scraping finished instantly, but 0 reels were found. Check your Apify Dashboard (Runs tab) to see if the scraper extracted any data, or loosen your Region filter.')
+      }
+
       // Re-fetch from supabase after scraping
       await fetchReels()
       setShowConfetti(true)
