@@ -10,7 +10,8 @@ export default function Settings({ session }) {
     apify_token: '',
     apify_actor_id: 'apify/instagram-scraper',
     google_apps_script_url: '',
-    target_city: ''
+    target_city: '',
+    search_query: 'trending'
   })
 
   useEffect(() => {
@@ -32,7 +33,8 @@ export default function Settings({ session }) {
           apify_token: data.apify_token || '',
           apify_actor_id: data.apify_actor_id || 'apify/instagram-scraper',
           google_apps_script_url: data.google_apps_script_url || '',
-          target_city: data.target_city || ''
+          target_city: data.target_city || '',
+          search_query: data.search_query || 'trending'
         })
       }
     } catch (error) {
@@ -136,6 +138,19 @@ export default function Settings({ session }) {
               required
             />
             <p className="mt-1 text-xs text-gray-500">Default: apify/instagram-scraper</p>
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-400 mb-1">Search Keywords / Topic</label>
+            <input
+              type="text"
+              name="search_query"
+              value={settings.search_query}
+              onChange={handleChange}
+              placeholder="e.g. song cover, coding tips"
+              className="w-full rounded-lg border border-gray-700 bg-black py-2 px-4 text-white focus:border-instagram-pink focus:outline-none focus:ring-1 focus:ring-instagram-pink"
+              required
+            />
+            <p className="mt-1 text-xs text-gray-500">What type of trending content do you want? (e.g. "song cover")</p>
           </div>
         </div>
 

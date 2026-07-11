@@ -35,18 +35,20 @@ exports.handler = async (event, context) => {
       throw new Error('Apify configuration missing in settings')
     }
 
-    const { apify_token, apify_actor_id, target_city, google_apps_script_url } = settings
+    const { apify_token, apify_actor_id, target_city, google_apps_script_url, search_query } = settings
 
     // 2. Trigger Apify Actor (For demo purposes, we will trigger and wait. In a real highly scaled app, we might use webhooks, but we wait here for simplicity)
     const runUrl = `https://api.apify.com/v2/acts/${apify_actor_id.replace('/', '~')}/runs?token=${apify_token}`
+    
+    const userQuery = search_query || 'trending'
     
     // We pass inputs to scrape trending hashtags/reels
     const apifyInput = {
       searchType: "hashtag",
       searchLimit: 15,
       resultsType: "reels",
-      searchQuery: ["trending"],
-      search: "trending" // Fallback for some actors
+      searchQuery: [userQuery],
+      search: userQuery // Fallback for some actors
     }
 
     const runRes = await axios.post(runUrl, apifyInput)
