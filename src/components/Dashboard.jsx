@@ -62,17 +62,49 @@ export default function Dashboard({ session }) {
         throw new Error(data.error || 'Failed to start scraping task')
       }
 
-      if (data.count === 0) {
-        throw new Error('Scraping finished instantly, but 0 reels were found. Check your Apify Dashboard (Runs tab) to see if the scraper extracted any data, or loosen your Region filter.')
+      if (!data.runId) {
+        throw new Error('Could not get a Run ID from Apify')
       }
 
-      // Re-fetch from supabase after scraping
-      await fetchReels()
-      setShowConfetti(true)
-      setTimeout(() => setShowConfetti(false), 5000)
+      // Start polling for status
+      pollApifyStatus(data.runId)
     } catch (err) {
       setError(err.message)
-    } finally {
+      setLoading(false)
+    }
+  }
+
+  const pollApifyStatus = async (runId) => {
+    try {
+      const response = await fetch('/.netlify/functions/apify-status', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${session.access_token}`
+        },
+        body: JSON.stringify({ runId })
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Scraping failed during execution')
+      }
+
+      if (data.status === 'SUCCEEDED') {
+        if (data.count === 0) {
+          throw new Error('Scraping finished, but 0 reels were matched. Loosen your geographic filter.')
+        }
+        await fetchReels()
+        setShowConfetti(true)
+        setTimeout(() => setShowConfetti(false), 5000)
+        setLoading(false)
+      } else {
+        // Still running, wait 3 seconds and poll again
+        setTimeout(() => pollApifyStatus(runId), 3000)
+      }
+    } catch (err) {
+      setError(err.message)
       setLoading(false)
     }
   }
@@ -144,7 +176,7 @@ export default function Dashboard({ session }) {
           {loading ? (
             <>
               <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent"></div>
-              <span>Scraping Data...</span>
+              <span>Scraping... (Takes ~30s)</span>
             </>
           ) : (
             <>
